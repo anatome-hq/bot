@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnatomeBot: what it reads and how to opt out</title>
+<style>
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1d1d1f; background: #fff; max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  p.lede { color: #555; margin-top: 0; }
+  pre { background: #f4f4f5; padding: .75rem 1rem; border-radius: 6px; overflow-x: auto; }
+  a { color: #0b57d0; }
+  footer { margin-top: 3rem; color: #777; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>AnatomeBot</h1>
+<p class="lede">The web reader run by Anatome. This page says what it reads, what it keeps, and how to stop it.</p>
+
+<h2>How you will see it</h2>
+<p>Its requests name it in the User-Agent header:</p>
+<pre>AnatomeBot/0.1 (+https://bot.anatome.ai)</pre>
+
+<h2>What it reads</h2>
+<ul>
+  <li>Public pages of company websites that anyone can open without logging in, such as the home, about, product and careers pages.</li>
+  <li>Public company filings on SEC EDGAR.</li>
+</ul>
+<p>It never logs in, never fills in forms, and never reads anything behind a paywall or sign-in.</p>
+
+<h2>What it keeps</h2>
+<p>Short facts about companies, such as what a company makes, whether it is hiring, or a recent filing. It does not keep copies of your pages, and it does not guess or collect personal email addresses.</p>
+
+<h2>How it behaves</h2>
+<ul>
+  <li>It obeys <code>robots.txt</code>, including <code>Crawl-delay</code>.</li>
+  <li>It reads a few pages per site, slowly, one request at a time.</li>
+</ul>
+
+<h2>How to opt out</h2>
+<p>To stop it reading your site, add this to your <code>robots.txt</code>:</p>
+<pre>User-agent: AnatomeBot
+Disallow: /</pre>
+<p>To ask what we hold about you or your company, or to have it deleted, write to <a href="mailto:data@anatome.ai">data@anatome.ai</a>. We answer every request.</p>
+
+<footer>Anatome · <a href="https://anatome.ai">anatome.ai</a></footer>
+</body>
+</html>
